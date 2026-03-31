@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Picar Ponto</title>
+<style>
+body { font-family: Arial; background-color: #1e1e1e; color: white; text-align: center; }
+button { padding: 10px 20px; margin: 5px; font-weight: bold; cursor: pointer; border: none; border-radius: 5px; }
+button.entrada { background-color: #28a745; color: white; }
+button.saida { background-color: #dc3545; color: white; }
+table { margin: 20px auto; border-collapse: collapse; width: 80%; }
+th, td { border: 1px solid #555; padding: 10px; }
+th { background-color: #444; }
+tr:nth-child(even) { background-color: #2b2b2b; }
+tr:nth-child(odd) { background-color: #333; }
+a { color: #007acc; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>📌 Picar Ponto</h1>
+<form method="post">
+<button name="tipo" value="Entrada" class="entrada">Entrada</button>
+<button name="tipo" value="Saída" class="saida">Saída</button>
+</form>
+
+<table>
+<tr><th>#</th><th>Tipo</th><th>Data</th><th>Hora</th><th>Apagar</th></tr>
+{% for reg in dados %}
+<tr>
+<td>{{ loop.index }}</td> <!-- loop.index é 1-based -->
+<td>{{ reg['Tipo'] }}</td>
+<td>{{ reg['Data'] }}</td>
+<td>{{ reg['Hora'] }}</td>
+<td><a href="/apagar/{{ loop.index0 }}">🗑️</a></td> <!-- loop.index0 é 0-based -->
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>
